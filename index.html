@@ -1,1 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Void Hosting — Minecraft Server Panel</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
 
+  <!-- 01. LOGIN SCREEN (Centered Dark Glassmorphic) -->
+  <section id="auth-view" class="auth-screen">
+    <div class="auth-grid-bg"></div>
+    <div class="auth-card">
+      <div class="brand-lockup center">
+        <svg class="void-logo" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 6H19L29 29L35 16H49L33 44H21L4 6Z" fill="#FFFFFF"/>
+          <path d="M41 6H60L53 19H34L41 6Z" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-name">Void Hosting</span>
+      </div>
+
+      <h1 id="auth-title">Sign in to your account</h1>
+      <p id="auth-sub" class="muted">Manage your worlds with enterprise-grade precision</p>
+
+      <div class="auth-tabs">
+        <button type="button" id="tab-signin" class="auth-tab active">Sign In</button>
+        <button type="button" id="tab-signup" class="auth-tab">Create Account</button>
+      </div>
+
+      <form id="auth-form">
+        <div id="name-field" class="field hidden">
+          <label for="auth-name">Full Name / Username</label>
+          <input id="auth-name" type="text" placeholder="Enter your name" />
+        </div>
+        <div class="field">
+          <label for="auth-email">Gmail Address</label>
+          <input id="auth-email" type="email" placeholder="you@gmail.com" required />
+        </div>
+        <div class="field">
+          <label for="auth-pass">Password</label>
+          <input id="auth-pass" type="password" placeholder="••••••••••••" required />
+        </div>
+        <button id="auth-submit" type="submit" class="btn-white full">Sign In</button>
+        <div id="auth-msg" class="auth-msg hidden"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- SHARED 3-LINE SLIDE DRAWER (Dashboard + Panel) -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="nav-drawer" class="nav-drawer">
+    <div class="drawer-head">
+      <div class="brand-lockup">
+        <svg class="void-logo sm" viewBox="0 0 64 48" fill="none">
+          <path d="M4 6H19L29 29L35 16H49L33 44H21L4 6Z" fill="#FFFFFF"/>
+          <path d="M41 6H60L53 19H34L41 6Z" fill="#FFFFFF"/>
+        </svg>
+        <span class="brand-name">Void Hosting</span>
+      </div>
+      <button id="drawer-close" class="icon-btn" type="button">✕</button>
+    </div>
+
+    <div class="drawer-links">
+      <button type="button" class="drawer-item active" data-nav="dashboard">← Go to Dashboard</button>
+      <button type="button" class="drawer-item" data-nav="servers">My Servers</button>
+      <button type="button" id="drawer-create-srv" class="drawer-item owner-only hidden" data-nav="create-server">+ Create Paid Server</button>
+      <button type="button" id="drawer-users-btn" class="drawer-item owner-only hidden" data-nav="manage-users">Owner User Permissions</button>
+      <button type="button" class="drawer-item" data-nav="node-info">System Node Status</button>
+      <a class="drawer-item" href="https://discord.com" target="_blank" rel="noopener">Discord Community</a>
+      <button type="button" id="drawer-logout" class="drawer-item danger">Log Out</button>
+    </div>
+  </aside>
+
+  <!-- APP SHELL -->
+  <div id="app-shell" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="hamburger-btn" class="hamburger-btn" type="button" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="brand-lockup clickable" id="brand-home">
+          <svg class="void-logo sm" viewBox="0 0 64 48" fill="none">
+            <path d="M4 6H19L29 29L35 16H49L33 44H21L4 6Z" fill="#FFFFFF"/>
+            <path d="M41 6H60L53 19H34L41 6Z" fill="#FFFFFF"/>
+          </svg>
+          <span class="brand-name">Void Hosting</span>
+        </div>
+      </div>
+
+      <div class="topbar-search">
+        <input id="global-search" type="text" placeholder="Search servers..." />
+        <span class="kbd">⌘K</span>
+      </div>
+
+      <div class="topbar-right">
+        <span id="role-pill" class="role-pill">USER</span>
+        <div class="user-pill">
+          <div id="user-avatar" class="avatar">U</div>
+          <span id="top-username">User</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 02. USER DASHBOARD VIEW -->
+    <main id="dashboard-view" class="dashboard-wrap">
+      <section class="hero-header">
+        <div>
+          <h1 id="welcome-heading">Welcome back, User</h1>
+          <p class="muted">Real-time instance orchestration &amp; telemetry</p>
+        </div>
+      </section>
+
+      <section class="announce-bar">
+        <div class="announce-left">
+          <span class="dot-emerald"></span>
+          <span><strong>Important:</strong> Join the Void Hosting Discord for live updates &amp; offers</span>
+        </div>
+        <a href="https://discord.com" target="_blank" rel="noopener" class="pill-btn">Join Discord →</a>
+      </section>
+
+      <section class="telemetry-grid">
+        <div class="tele-card">
+          <div class="tele-label">Active Instances</div>
+          <div id="tele-online" class="tele-value">0 Online</div>
+        </div>
+        <div class="tele-card">
+          <div class="tele-label">RAM Usage</div>
+          <div id="tele-ram" class="tele-value">0.0 / 0 GB</div>
+        </div>
+        <div class="tele-card">
+          <div class="tele-label">Total CPU</div>
+          <div id="tele-cpu" class="tele-value">0.0%</div>
+        </div>
+        <div class="tele-card">
+          <div class="tele-label">Node Mode</div>
+          <div id="tele-mode" class="tele-value emerald">Protected</div>
+        </div>
+      </section>
+
+      <section class="section-head">
+        <div>
+          <h2>Your Servers</h2>
+          <p class="muted sm">Everything on this account, with live usage</p>
+        </div>
+      </section>
+
+      <section id="server-cards-grid" class="servers-grid">
+        <div class="empty-card">No servers assigned yet.</div>
+      </section>
+
+      <!-- Stretched 3-column Discord / Website / Contact Support (No Recent Activity) -->
+      <section class="support-grid">
+        <a href="https://discord.com" target="_blank" rel="noopener" class="bento-link indigo">
+          <div>
+            <h3>Discord Community</h3>
+            <p class="muted sm">Get help, join events, and talk to the Void Hosting community.</p>
+          </div>
+          <span class="bento-cta">Visit Discord →</span>
+        </a>
+        <a href="https://panel.voidhost.bond" target="_blank" rel="noopener" class="bento-link cyan">
+          <div>
+            <h3>Website &amp; Pricing</h3>
+            <p class="muted sm">Everything we host, transparent pricing plans, and upgrades.</p>
+          </div>
+          <span class="bento-cta">Visit Website →</span>
+        </a>
+        <a href="https://discord.com" target="_blank" rel="noopener" class="bento-link emerald">
+          <div>
+            <h3>Contact Support</h3>
+            <p class="muted sm">Open a ticket with a human. 24/7 technical assistance.</p>
+          </div>
+          <span class="bento-cta">Contact Support →</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- 03. SERVER CONTROL PANEL VIEW -->
+    <main id="panel-view" class="panel-layout hidden">
+      <aside class="panel-sidebar">
+        <div class="side-group">ESSENTIALS</div>
+        <button class="side-btn active" data-ptab="overview">Overview</button>
+        <button class="side-btn" data-ptab="console">Console</button>
+        <button class="side-btn" data-ptab="files">Files</button>
+        <button class="side-btn" data-ptab="startup">Startup</button>
+        <button class="side-btn" data-ptab="settings">Settings</button>
+
+        <div class="side-group">MC UTILS</div>
+        <button class="side-btn" data-ptab="players">Players</button>
+        <button class="side-btn" data-ptab="plugins">Plugin Installer</button>
+        <button class="side-btn" data-ptab="auto-plugins">Auto Plugin Installer</button>
+        <button class="side-btn" data-ptab="properties">Properties</button>
+
+        <div class="side-group">MANAGEMENT</div>
+        <button class="side-btn" data-ptab="databases">Databases</button>
+        <button class="side-btn" data-ptab="backups">Backups</button>
+        <button class="side-btn" data-ptab="network">Network</button>
+        <button class="side-btn" data-ptab="schedules">Schedules</button>
+        <button class="side-btn" data-ptab="users">Users</button>
+        <button class="side-btn" data-ptab="activity">Activity</button>
+        <button class="side-btn" data-ptab="switch-egg">Switch Egg</button>
+        <button class="side-btn" data-ptab="subdomains">Subdomains</button>
+        <button class="side-btn" data-ptab="recycle">Recycle Bin</button>
+        <button class="side-btn" data-ptab="import">Import</button>
+      </aside>
+
+      <section class="panel-main">
+        <div class="srv-header-card">
+          <div class="srv-head-left">
+            <div class="mc-cube">■</div>
+            <div>
+              <div class="srv-title-row">
+                <h2 id="p-srv-name">Paid Server #1</h2>
+                <span id="p-srv-status" class="status-pill offline">OFFLINE</span>
+              </div>
+              <div class="srv-sub-row">
+                <span id="p-srv-node" class="muted sm">Void Hosting Mumbai</span>
+                <button type="button" id="p-copy-ip" class="ip-chip">127.0.0.1:25565</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="power-row">
+            <button type="button" class="pwr start" data-power="start">▶ Start</button>
+            <button type="button" class="pwr restart" data-power="restart">↻ Restart</button>
+            <button type="button" class="pwr stop" data-power="stop">■ Stop</button>
+            <button type="button" class="pwr kill" data-power="kill">✕ Kill</button>
+          </div>
+        </div>
+
+        <!-- TAB: OVERVIEW -->
+        <div id="ptab-overview" class="ptab-content">
+          <div class="chart-card">
+            <div class="chart-head">
+              <div><div class="muted sm">CPU Usage</div><div id="ov-cpu" class="big-stat">0.0%</div></div>
+              <div id="ov-cpu-limit" class="muted sm">400% / 4 cores</div>
+            </div>
+            <canvas id="cpu-chart" height="90"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div><div class="muted sm">Memory Usage</div><div id="ov-ram" class="big-stat">0 MB</div></div>
+              <div id="ov-ram-limit" class="muted sm">Limit: 4096 MB</div>
+            </div>
+            <canvas id="ram-chart" height="90"></canvas>
+          </div>
+
+          <div class="overview-bottom">
+            <div class="mini-panel">
+              <div class="muted sm">Disk Usage</div>
+              <div class="ring-wrap">
+                <div id="ov-disk-pct" class="ring-val">0%</div>
+                <div class="disk-meta">
+                  <div>Used: <strong id="ov-disk-used">0 MB</strong></div>
+                  <div>Limit: <strong id="ov-disk-limit">25 GB</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-panel">
+              <div class="muted sm">Players Online</div>
+              <div id="ov-players" class="big-stat">0 / 20</div>
+              <div id="ov-player-names" class="muted sm">No active players</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: CONSOLE -->
+        <div id="ptab-console" class="ptab-content hidden">
+          <div class="terminal-box">
+            <div id="console-output" class="console-output"></div>
+            <form id="console-form" class="console-input-row">
+              <input id="console-cmd" type="text" placeholder="Type server command (e.g. say Welcome to Void Hosting!)" autocomplete="off" />
+              <button type="submit" class="btn-white sm">Send</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB: FILES -->
+        <div id="ptab-files" class="ptab-content hidden">
+          <div class="panel-box">
+            <div class="box-head">
+              <div><strong>File Manager</strong> <span id="files-cwd" class="muted sm">/</span></div>
+              <div class="inline-actions">
+                <button type="button" id="files-up" class="btn-dark sm">↑ Up</button>
+                <button type="button" id="files-new-file" class="btn-dark sm">+ File</button>
+                <button type="button" id="files-new-folder" class="btn-dark sm">+ Folder</button>
+              </div>
+            </div>
+            <div id="files-list" class="list-stack"></div>
+          </div>
+          <div id="file-editor-box" class="panel-box hidden">
+            <div class="box-head">
+              <strong id="editor-filename">file.txt</strong>
+              <div class="inline-actions">
+                <button type="button" id="editor-close" class="btn-dark sm">Close</button>
+                <button type="button" id="editor-save" class="btn-white sm">Save File</button>
+              </div>
+            </div>
+            <textarea id="editor-textarea" rows="14"></textarea>
+          </div>
+        </div>
+
+        <!-- TAB: STARTUP -->
+        <div id="ptab-startup" class="ptab-content hidden">
+          <div class="panel-box">
+            <h3>Startup Configuration</h3>
+            <form id="startup-form" class="form-grid-2">
+              <div class="field"><label>Server JAR File</label><input id="st-jar" type="text" /></div>
+              <div class="field"><label>RAM Allocation (MB)</label><input id="st-ram" type="number" /></div>
+              <div class="field"><label>CPU Cores</label><input id="st-cpu" type="number" /></div>
+              <div class="field"><label>Server Port</label><input id="st-port" type="number" /></div>
+              <div class="field full"><label>Java Flags</label><input id="st-flags" type="text" /></div>
+              <div class="full"><button type="submit" class="btn-white sm">Save Startup</button></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB: SETTINGS -->
+        <div id="ptab-settings" class="ptab-content hidden">
+          <div class="panel-box">
+            <h3>Server Settings</h3>
+            <form id="settings-form" class="form-grid-2">
+              <div class="field full"><label>Server Display Name</label><input id="set-name" type="text" /></div>
+              <div class="full inline-actions">
+                <button type="submit" class="btn-white sm">Save Name</button>
+                <button type="button" id="delete-server-btn" class="btn-danger sm owner-only hidden">Delete Server</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB: PLAYERS -->
+        <div id="ptab-players" class="ptab-content hidden">
+          <div class="panel-box">
+            <h3>Online Players &amp; Quick Actions</h3>
+            <form id="player-action-form" class="inline-form">
+              <input id="pl-name" type="text" placeholder="Player Username" required />
+              <select id="pl-action">
+                <option value="op">OP Player</option>
+                <option value="deop">De-OP</option>
+                <option value="kick">Kick</option>
+                <option value="ban">Ban</option>
+                <option value="whitelist add">Whitelist Add</option>
+              </select>
+              <button type="submit" class="btn-white sm">Run</button>
+            </form>
+            <div id="players-list" class="list-stack" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB: PLUGIN INSTALLER -->
+        <div id="ptab-plugins" class="ptab-content hidden">
+          <div class="panel-box">
+            <div class="box-head"><h3>Plugin Installer (Modrinth Live)</h3></div>
+            <form id="plugin-search-form" class="inline-form">
+              <input id="plugin-query" type="text" placeholder="Search plugins (LuckPerms, EssentialsX, ViaVersion...)" />
+              <button type="submit" class="btn-white sm">Search</button>
+            </form>
+            <div id="plugin-results" class="plugin-grid"></div>
+          </div>
+          <div class="panel-box">
+            <h3>Installed Plugins (/plugins)</h3>
+            <div id="installed-plugins" class="list-stack"></div>
+          </div>
+        </div>
+
+        <!-- TAB: AUTO PLUGIN INSTALLER -->
+        <div id="ptab-auto-plugins" class="ptab-content hidden">
+          <div class="panel-box">
+            <h3>Auto Plugin Installer (1-Click Server Packs)</h3>
+            <p class="muted sm" style="margin-bottom:14px;">Ek click mein complete tested plugins directly <code>/plugins</code> folder mein download ho jayenge.</p>
+            <div class="pack-grid">
+              <div class="pack-card">
+                <h4>Essential SMP Pack</h4>
+                <p class="muted sm">LuckPerms, EssentialsX, ViaVersion, Spark</p>
+                <button type="button" class="btn-white sm" data-pack="smp">Auto Install Pack</button>
+              </div>
+              <div class="pack-card">
+                <h4>Lag Fix &amp; Performance</h4>
+                <p class="muted sm">Spark Profiler, Chunky, ServerUtils</p>
+                <button type="button" class="btn-white sm" data-pack="performance">Auto Install Pack</button>
+              </div>
+              <div class="pack-card">
+                <h4>Security &amp; Protection</h4>
+                <p class="muted sm">WorldGuard, WorldEdit, LuckPerms</p>
+                <button type="button" class="btn-white sm" data-pack="security">Auto Install Pack</button>
+              </div>
+              <div class="pack-card">
+                <h4>Lifesteal &amp; PvP Pack</h4>
+                <p class="muted sm">ViaVersion, ViaBackwards, LuckPerms, TAB</p>
+                <button type="button" class="btn-white sm" data-pack="pvp">Auto Install Pack</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: PROPERTIES -->
+        <div id="ptab-properties" class="ptab-content hidden">
+          <div class="panel-box">
+            <div class="box-head">
+              <h3>server.properties Editor</h3>
+              <button type="button" id="save-props-btn" class="btn-white sm">Save Properties</button>
+            </div>
+            <div id="props-editor" class="form-grid-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB: BACKUPS -->
+        <div id="ptab-backups" class="ptab-content hidden">
+          <div class="panel-box">
+            <div class="box-head">
+              <h3>Server Backups</h3>
+              <button type="button" id="create-backup-btn" class="btn-white sm">+ Create Backup</button>
+            </div>
+            <div id="backups-list" class="list-stack"></div>
+          </div>
+        </div>
+
+        <!-- TAB: USERS -->
+        <div id="ptab-users" class="ptab-content hidden">
+          <div class="panel-box">
+            <h3>Subusers (Share Server Access)</h3>
+            <form id="subuser-form" class="inline-form">
+              <input id="subuser-email" type="email" placeholder="friend@gmail.com" required />
+              <button type="submit" class="btn-white sm">+ Add Subuser</button>
+            </form>
+            <div id="subusers-list" class="list-stack" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB: ACTIVITY -->
+        <div id="ptab-activity" class="ptab-content hidden">
+          <div class="panel-box">
+            <h3>Server Audit Activity</h3>
+            <div id="activity-list" class="list-stack"></div>
+          </div>
+        </div>
+
+        <!-- TAB: SWITCH EGG -->
+        <div id="ptab-switch-egg" class="ptab-content hidden">
+          <div class="panel-box">
+            <h3>Switch Server Software (Egg)</h3>
+            <form id="egg-form" class="form-grid-2">
+              <div class="field">
+                <label>Software</label>
+                <select id="egg-software">
+                  <option value="paper">PaperMC (Recommended)</option>
+                  <option value="purpur">PurpurMC (High Performance)</option>
+                  <option value="velocity">Velocity Proxy</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Minecraft Version</label>
+                <input id="egg-version" type="text" value="1.21.4" />
+              </div>
+              <div class="full"><button type="submit" class="btn-white sm">Download &amp; Apply Egg</button></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB: NETWORK / OTHER MANAGEMENT TABS -->
+        <div id="ptab-network" class="ptab-content hidden">
+          <div class="panel-box">
+            <h3>Network Allocation</h3>
+            <div id="network-info" class="list-stack"></div>
+          </div>
+        </div>
+
+        <div id="ptab-databases" class="ptab-content hidden"><div class="panel-box"><h3>Databases</h3><p class="muted sm">MySQL / MariaDB databases linked to this instance appear here.</p></div></div>
+        <div id="ptab-schedules" class="ptab-content hidden"><div class="panel-box"><h3>Schedules</h3><p class="muted sm">Automated restart &amp; backup tasks for this instance.</p></div></div>
+        <div id="ptab-subdomains" class="ptab-content hidden"><div class="panel-box"><h3>Subdomains</h3><p class="muted sm">Connect custom <code>.voidhost.bond</code> SRV subdomains.</p></div></div>
+        <div id="ptab-recycle" class="ptab-content hidden"><div class="panel-box"><h3>Recycle Bin</h3><p class="muted sm">Deleted temporary files appear here.</p></div></div>
+        <div id="ptab-import" class="ptab-content hidden"><div class="panel-box"><h3>Server Importer</h3><p class="muted sm">Upload ZIP/SFTP world imports directly into the File Manager.</p></div></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: OWNER CREATE SERVER -->
+  <div id="create-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="box-head">
+        <h3>Create New Paid Server</h3>
+        <button type="button" class="icon-btn" data-close-modal="create-modal">✕</button>
+      </div>
+      <form id="create-server-form" class="form-grid-2">
+        <div class="field full"><label>Server Name (Blank chhodoge toh auto Paid Server #N banega)</label><input id="cs-name" type="text" placeholder="Auto: Paid Server #1" /></div>
+        <div class="field full"><label>Assign to User Gmail</label><input id="cs-owner" type="email" required /></div>
+        <div class="field"><label>Software</label><select id="cs-sw"><option value="paper">PaperMC</option><option value="purpur">PurpurMC</option><option value="velocity">Velocity</option></select></div>
+        <div class="field"><label>Version</label><input id="cs-ver" type="text" value="1.21.4" /></div>
+        <div class="field"><label>RAM (MB)</label><input id="cs-ram" type="number" value="4096" /></div>
+        <div class="field"><label>Disk (GB)</label><input id="cs-disk" type="number" value="25" /></div>
+        <div class="field"><label>CPU Cores</label><input id="cs-cpu" type="number" value="4" /></div>
+        <div class="field"><label>Port</label><input id="cs-port" type="number" value="25565" /></div>
+        <div class="full"><button type="submit" class="btn-white full">Create Server</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: OWNER USER PERMISSIONS -->
+  <div id="users-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="box-head">
+        <h3>Owner Permission Manager</h3>
+        <button type="button" class="icon-btn" data-close-modal="users-modal">✕</button>
+      </div>
+      <div id="admin-users-list" class="list-stack"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

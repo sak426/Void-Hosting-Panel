@@ -1,1 +1,13 @@
-
+{
+  "name": "void-hosting-panel",
+  "version": "1.0.0",
+  "description": "Void Hosting - All-in-One Minecraft Server Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}
